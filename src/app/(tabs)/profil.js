@@ -2,6 +2,9 @@
 import { useState } from "react";
 import { View, Text, Image, TextInput, Pressable, StyleSheet } from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import Title from "../../components/Title";
+import SubTitle from "../../components/SubTitle";
+import FondCarte from "../../components/FondCarte";
 
 // Définition des variables pour le nombre de cartes possédées et le nombre total de cartes (valeurs fictives en attendant les valeurs dynamiques)
 const CartesPossedes = 0;
@@ -35,8 +38,8 @@ export default function Profil() {
   return (
     <View style={styles.container}>
 
-      <Text style={styles.titre}>MON PROFIL</Text>
-      <Text style={styles.sousTitre}>Voyageur dimensionnel de niveau 1</Text>
+      <Title text="MON PROFIL"/>
+      <SubTitle text="Voyageur dimensionnel de niveau 1"/>
 
       <Pressable onPress={choisirPhoto}>
         <View style={styles.cadreExterieur}>
@@ -62,7 +65,7 @@ export default function Profil() {
         maxLength={20}
       />
 
-      <View style={styles.carte}>
+      <FondCarte width={"100%"}>
         <Text style={styles.titreCarte}>🃏 MA COLLECTION</Text>
 
         <Text style={styles.nombre}>
@@ -76,7 +79,7 @@ export default function Profil() {
         <Text style={styles.manque}>
           Il te manque {CartesTotal - CartesPossedes} cartes !
         </Text>
-      </View>
+      </FondCarte>
 
       <View style={styles.carteCitation}>
         <Text style={styles.titreCitation}>💬 CITATION DU JOUR</Text>
@@ -97,20 +100,6 @@ const styles = StyleSheet.create({
     paddingTop: 60,
     paddingHorizontal: 20,
     backgroundColor: "#0d1b1e",
-  },
-
-  titre: {
-    fontSize: 32,
-    fontWeight: "bold",
-    color: "#97ce4c",
-    marginBottom: 5,
-  },
-
-  sousTitre: {
-    fontSize: 13,
-    color: "#ffffff",
-    letterSpacing: 4,
-    marginBottom: 30,
   },
 
   cadreExterieur: {
@@ -167,17 +156,6 @@ const styles = StyleSheet.create({
     minWidth: 180,
     textAlign: "center",
     padding: 5,
-  },
-
-  carte: {
-    width: "100%",
-    backgroundColor: "#1b302d",
-    borderRadius: 15,
-    padding: 20,
-    marginTop: 30,
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: "#97ce4c",
   },
 
   titreCarte: {
