@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
-import { FlatList, StyleSheet, Text, View, ActivityIndicator } from "react-native";
+import {FlatList, StyleSheet, Text, View, ActivityIndicator, Pressable} from "react-native";
 import Card from "../../components/Card";
 import Title from "../../components/Title";
+import SubTitle from "../../components/SubTitle";
 
 const API = "https://rickandmortyapi.com/api/character";
 
 export default function Collection() {
     const [characters, setCharacters] = useState(null);
+    const [obtenu, setObtenu] = useState([]);
+    const [justeObtenu, setJusteObtenu] = useState(false);
 
     async function charger() {
         const reponse = await fetch(API);
@@ -26,17 +29,39 @@ export default function Collection() {
         );
     }
 
+    function obtenir(id) {
+        if (obtenu.includes(id)) {
+            // déjà obtenu : on le retire du tableau
+            setObtenu(obtenu.filter((n) => n !== id));
+        } else {
+            // pas encore obtenu : nouveau tableau = l'ancien + le nouvel id
+            setObtenu([...obtenu, id]);
+        }
+    }
+
+    const visibles = justeObtenu
+        ? characters.filter((p) => obtenu.includes(p.id))
+        : characters;
+
     return (
         <FlatList
-            data={characters}
+            data={visibles}
             keyExtractor={(item) => String(item.id)}
-            numColumns={2}
+            numColumns={2} // 2 cartes par ligne
             columnWrapperStyle={styles.ligne}
             contentContainerStyle={styles.liste}
             ListHeaderComponent={
                 <View style={styles.entete}>
                     <Title text="COLLECTION"/>
-                    <Text style={styles.compteur}>{characters.length} personnages (Page 1)</Text>
+                    <SubTitle text={`${characters.length} personnages`} />
+                    <Pressable
+                        style={styles.bouton}
+                        onPress={() => setJusteObtenu(!justeObtenu)}
+                    >
+                        <Text style={styles.boutonTexte}>
+                            {justeObtenu ? "Voir tout" : "Mes personnages"}
+                        </Text>
+                    </Pressable>
                 </View>
             }
             ListEmptyComponent={
@@ -48,6 +73,8 @@ export default function Collection() {
                     name={item.name}
                     species={item.species}
                     image={item.image}
+                    obtained={obtenu.includes(item.id)}
+                    unObtained={() => obtenir(item.id)}
                 />
             )}
         />
@@ -62,8 +89,7 @@ const styles = StyleSheet.create({
     },
     liste: {
         padding: 12,
-        //backgroundColor: "#0d1b1e",
-        backgroundColor: "#ffffff",
+        backgroundColor: "#0d1b1e",
     },
     ligne: {
         gap: 12,
@@ -84,5 +110,16 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: "#666",
         marginTop: 40,
+    },
+    bouton: {
+        alignSelf: "flex-start",
+        backgroundColor: "#3B5BDB",
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderRadius: 20,
+    },
+    boutonTexte: {
+        color: "white",
+        fontWeight: "bold",
     },
 });

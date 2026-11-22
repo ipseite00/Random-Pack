@@ -5,6 +5,7 @@ import * as ImagePicker from "expo-image-picker";
 import Title from "../../components/Title";
 import SubTitle from "../../components/SubTitle";
 import FondCarte from "../../components/FondCarte";
+import TextBlanc from "../../components/TextBlanc";
 
 // Définition des variables pour le nombre de cartes possédées et le nombre total de cartes (valeurs fictives en attendant les valeurs dynamiques)
 const CartesPossedes = 0;
@@ -76,9 +77,7 @@ export default function Profil() {
           <View style={styles.barreProgression} />
         </View>
 
-        <Text style={styles.manque}>
-          Il te manque {CartesTotal - CartesPossedes} cartes !
-        </Text>
+        <TextBlanc text={`Il te manque ${CartesTotal - CartesPossedes} cartes !`} />
       </FondCarte>
 
       <View style={styles.carteCitation}>
@@ -184,11 +183,6 @@ const styles = StyleSheet.create({
     width: "0%",
     height: 10,
     backgroundColor: "#97ce4c",
-  },
-
-  manque: {
-    color: "#cccccc",
-    marginTop: 12,
   },
 
   carteCitation: {
