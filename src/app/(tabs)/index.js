@@ -1,5 +1,6 @@
+
 import { useState, useEffect } from "react";
-import {FlatList, StyleSheet, Text, View, ActivityIndicator, Pressable} from "react-native";
+import { FlatList, StyleSheet, Text, View, ActivityIndicator, Pressable } from "react-native";
 import Card from "../../components/Card";
 import Title from "../../components/Title";
 import SubTitle from "../../components/SubTitle";
@@ -12,9 +13,20 @@ export default function Collection() {
     const [justeObtenu, setJusteObtenu] = useState(false);
 
     async function charger() {
-        const reponse = await fetch(API);
-        const data = await reponse.json();
-        setCharacters(data.results);
+        let tousLesPersonnages = []; 
+        let page = 1; 
+        let nombreDePages = 1; 
+
+        while (page <= nombreDePages) { 
+
+            const reponse = await fetch(`${API}?page=${page}`);
+            const data = await reponse.json();
+            tousLesPersonnages = [...tousLesPersonnages, ...data.results]; 
+            nombreDePages = data.info.pages; 
+            page = page + 1; 
+        }
+
+        setCharacters(tousLesPersonnages); 
     }
 
     useEffect(() => {
@@ -31,10 +43,8 @@ export default function Collection() {
 
     function obtenir(id) {
         if (obtenu.includes(id)) {
-            // déjà obtenu : on le retire du tableau
             setObtenu(obtenu.filter((n) => n !== id));
         } else {
-            // pas encore obtenu : nouveau tableau = l'ancien + le nouvel id
             setObtenu([...obtenu, id]);
         }
     }
@@ -47,7 +57,7 @@ export default function Collection() {
         <FlatList
             data={visibles}
             keyExtractor={(item) => String(item.id)}
-            numColumns={2} // 2 cartes par ligne
+            numColumns={2}
             columnWrapperStyle={styles.ligne}
             contentContainerStyle={styles.liste}
             ListHeaderComponent={
