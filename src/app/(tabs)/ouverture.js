@@ -1,5 +1,8 @@
 
 import { View, Text, FlatList, Image, StyleSheet, ScrollView } from "react-native";
+import { useState } from "react";
+import { Pressable } from "react-native";
+import { LayoutAnimation } from "react-native";
 
 // Rajouter des boosters si necessaire
 const BOOSTERS_S1 = [
@@ -14,49 +17,99 @@ const BOOSTERS_S2 = [
   { id: "3", nom: "Pack3", image: require("../../../assets/images/UI/BoosterS2_3.png") },
 ];
 
+
+
 export default function ouverture() {
+  const [saison1, setSaison1] = useState(true);
+  const [saison2, setSaison2] = useState(false);
+
+  function ouvrirSaison1() {
+    LayoutAnimation.configureNext(
+      LayoutAnimation.Presets.easeInEaseOut
+    );
+    setSaison1(!saison1);
+  }
+
+  function ouvrirSaison2() {
+    LayoutAnimation.configureNext(
+      LayoutAnimation.Presets.easeInEaseOut
+    );
+    setSaison2(!saison2);
+  }
+
   return (
-    <ScrollView style={styles.container}
+    <ScrollView
+      style={styles.container}
       contentContainerStyle={styles.contenu}
     >
-
       <Text style={styles.titre}>Choisis ton booster</Text>
 
-      <FlatList
-        data={BOOSTERS_S1}
-        horizontal={true}
-        showsHorizontalScrollIndicator={true}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.liste}
+      {/* SAISON 1 */}
 
-        renderItem={({ item }) => (
-          <View style={styles.booster}>
-            <Image source={item.image} style={styles.image} />
-            <Text>{item.nom}</Text>
-          </View>
-        )}
-      />
+      <Pressable
+        style={styles.entete}
+        onPress={ouvrirSaison1}
+      >
+        <Text style={styles.titre}>
+          Saison 1 {saison1 ? "▲" : "▼"}
+        </Text>
+      </Pressable>
 
+      <View style={{
+        overflow: "hidden",
+        height: saison1 ? undefined : 0
+      }}>
+        <FlatList
+          data={BOOSTERS_S1}
+          horizontal={true}
+          removeClippedSubviews={false}
+          showsHorizontalScrollIndicator={true}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.liste}
+          renderItem={({ item }) => (
+            <View style={styles.booster}>
+              <Image source={item.image} style={styles.image} />
+              <Text>{item.nom}</Text>
+            </View>
+          )}
+        />
+      </View>
 
-      <FlatList
-        data={BOOSTERS_S2}
-        horizontal={true}
-        showsHorizontalScrollIndicator={true}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.liste}
+      {/* SAISON 2 */}
 
-        renderItem={({ item }) => (
-          <View style={styles.booster}>
-            <Image source={item.image} style={styles.image} />
-            <Text>{item.nom}</Text>
-          </View>
-        )}
-      />
+      <Pressable
+        style={styles.entete}
+        onPress={ouvrirSaison2}
+      >
+        <Text style={styles.titre}>
+          Saison 2 {saison2 ? "▲" : "▼"}
+        </Text>
+      </Pressable>
 
+      <View style={{
+        overflow: "hidden",
+        height: saison2 ? undefined : 0
+      }}>
+        <FlatList
+          data={BOOSTERS_S2}
+          horizontal={true}
+          removeClippedSubviews={false}
+          showsHorizontalScrollIndicator={true}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.liste}
+          renderItem={({ item }) => (
+            <View style={styles.booster}>
+              <Image source={item.image} style={styles.image} />
+              <Text>{item.nom}</Text>
+            </View>
+          )}
+        />
+      </View>
 
     </ScrollView>
   );
 }
+
 
 const styles = StyleSheet.create({
   container: {
@@ -89,4 +142,11 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
 
+  entete: {
+    backgroundColor: "#e5e5e5",
+    padding: 15,
+    borderRadius: 12,
+    marginBottom: 10,
+    marginTop: 15,
+  },
 });
