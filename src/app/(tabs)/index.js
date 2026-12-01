@@ -22,20 +22,20 @@ export default function Collection() {
     const [tri, setTri] = useState("id-asc");
 
     async function charger() {
-        let tousLesPersonnages = []; 
-        let page = 1; 
-        let nombreDePages = 1; 
+        let tousLesPersonnages = [];
+        let page = 1;
+        let nombreDePages = 1;
 
-        while (page <= nombreDePages) { 
+        while (page <= nombreDePages) {
 
             const reponse = await fetch(`${API}?page=${page}`);
             const data = await reponse.json();
-            tousLesPersonnages = [...tousLesPersonnages, ...data.results]; 
-            nombreDePages = data.info.pages; 
-            page = page + 1; 
+            tousLesPersonnages = [...tousLesPersonnages, ...data.results];
+            nombreDePages = data.info.page;
+            page = page + 1;
         }
 
-        setCharacters(tousLesPersonnages); 
+        setCharacters(tousLesPersonnages);
     }
 
     useEffect(() => {
@@ -112,7 +112,7 @@ export default function Collection() {
             contentContainerStyle={styles.liste}
             ListHeaderComponent={
                 <View style={styles.entete}>
-                    <Title text="COLLECTION"/>
+                    <Title text="COLLECTION" />
                     <SubTitle text={`${characters.length} personnages`} />
                     <Pressable
                         style={styles.bouton}
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
         color: "white",
         fontWeight: "bold",
     },
-    
+
     triLigne: {
         flexDirection: "row",
         gap: 8,
