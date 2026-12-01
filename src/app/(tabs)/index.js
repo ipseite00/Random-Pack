@@ -31,7 +31,7 @@ export default function Collection() {
             const reponse = await fetch(`${API}?page=${page}`);
             const data = await reponse.json();
             tousLesPersonnages = [...tousLesPersonnages, ...data.results]; 
-            nombreDePages = data.info.pages; 
+            nombreDePages = data.info.page;
             page = page + 1; 
         }
 
@@ -113,7 +113,7 @@ export default function Collection() {
             ListHeaderComponent={
                 <View style={styles.entete}>
                     <Title text="COLLECTION"/>
-                    <SubTitle text={`${characters.length} personnages`} />
+                    <SubTitle text="826 personnages !" />
                     <Pressable
                         style={styles.bouton}
                         onPress={() => setJusteObtenu(!justeObtenu)}
