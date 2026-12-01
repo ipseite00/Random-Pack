@@ -9,7 +9,7 @@ import TextBlanc from "../../components/TextBlanc";
 
 // Définition des variables pour le nombre de cartes possédées et le nombre total de cartes (valeurs fictives en attendant les valeurs dynamiques)
 const CartesPossedes = 0;
-const CartesTotal = 1000;
+const CartesTotal = 826;
 
 const citations = [
   "« Wubba Lubba Dub Dub ! » — Rick Sanchez",
@@ -218,3 +218,5 @@ const styles = StyleSheet.create({
   },
 
 });
+
+// IL me manque encore de rajouter en "avatar décoration" l'image du portail de Rick et Morty.
