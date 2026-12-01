@@ -1,10 +1,8 @@
 
-import { View, Text, FlatList, Image, StyleSheet, ScrollView } from "react-native";
+import { View, Text, FlatList, Image, StyleSheet, ScrollView, Pressable, LayoutAnimation } from "react-native";
 import { useState } from "react";
-import { Pressable } from "react-native";
-import { LayoutAnimation } from "react-native";
+import { useRouter } from "expo-router";
 
-// Rajouter des boosters si necessaire
 const BOOSTERS_S1 = [
   { id: "1", nom: "Pack1", image: require("../../../assets/images/UI/BoosterS1_1.png") },
   { id: "2", nom: "Pack2", image: require("../../../assets/images/UI/BoosterS1_2.png") },
@@ -17,24 +15,30 @@ const BOOSTERS_S2 = [
   { id: "3", nom: "Pack3", image: require("../../../assets/images/UI/BoosterS2_3.png") },
 ];
 
-
-
-export default function ouverture() {
+export default function Boosters() {
   const [saison1, setSaison1] = useState(true);
   const [saison2, setSaison2] = useState(false);
 
+  const router = useRouter();
+
   function ouvrirSaison1() {
-    LayoutAnimation.configureNext(
-      LayoutAnimation.Presets.easeInEaseOut
-    );
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setSaison1(!saison1);
   }
 
   function ouvrirSaison2() {
-    LayoutAnimation.configureNext(
-      LayoutAnimation.Presets.easeInEaseOut
-    );
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setSaison2(!saison2);
+  }
+
+  function ouvrirBooster(item, saison) {
+    router.push({
+      pathname: "/ouverture",
+      params: {
+        nom: item.nom,
+        saison: saison,
+      },
+    });
   }
 
   return (
@@ -43,8 +47,6 @@ export default function ouverture() {
       contentContainerStyle={styles.contenu}
     >
       <Text style={styles.titre}>Choisis ton booster</Text>
-
-      {/* SAISON 1 */}
 
       <Pressable
         style={styles.entete}
@@ -67,15 +69,16 @@ export default function ouverture() {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.liste}
           renderItem={({ item }) => (
-            <View style={styles.booster}>
+            <Pressable
+              style={styles.booster}
+              onPress={() => ouvrirBooster(item, "Saison 1")}
+            >
               <Image source={item.image} style={styles.image} />
               <Text>{item.nom}</Text>
-            </View>
+            </Pressable>
           )}
         />
       </View>
-
-      {/* SAISON 2 */}
 
       <Pressable
         style={styles.entete}
@@ -98,10 +101,13 @@ export default function ouverture() {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.liste}
           renderItem={({ item }) => (
-            <View style={styles.booster}>
+            <Pressable
+              style={styles.booster}
+              onPress={() => ouvrirBooster(item, "Saison 2")}
+            >
               <Image source={item.image} style={styles.image} />
               <Text>{item.nom}</Text>
-            </View>
+            </Pressable>
           )}
         />
       </View>
@@ -110,10 +116,8 @@ export default function ouverture() {
   );
 }
 
-
 const styles = StyleSheet.create({
   container: {
-    //padding: 20,
     flex: 1,
   },
 
@@ -123,7 +127,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
 
-  liste: { //gap entre les differents boosters
+  liste: {
     gap: 15,
   },
 

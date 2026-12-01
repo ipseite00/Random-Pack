@@ -4,7 +4,7 @@ export default function Onglet() {
     return (
         <Tabs>
             <Tabs.Screen
-                name="ouverture"
+                name="boosters"
                 options={{ title: "Boosters" }}
             />
             <Tabs.Screen
@@ -14,6 +14,10 @@ export default function Onglet() {
             <Tabs.Screen
                 name="profil"
                 options={{ title: "Profil" }}
+            />
+            <Tabs.Screen
+                name="ouverture"
+                options={{ title: "Ouverture" }}
             />
         </Tabs>
     )

@@ -28,9 +28,9 @@ export default function Collection() {
 
             const reponse = await fetch(`${API}?page=${page}`);
             const data = await reponse.json();
-            tousLesPersonnages = [...tousLesPersonnages, ...data.results];
-            nombreDePages = data.info.page;
-            page = page + 1;
+            tousLesPersonnages = [...tousLesPersonnages, ...data.results]; 
+            nombreDePages = data.info.page; 
+            page = page + 1; 
         }
 
         setCharacters(tousLesPersonnages);
