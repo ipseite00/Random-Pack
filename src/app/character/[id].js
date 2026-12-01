@@ -1,6 +1,7 @@
+
 import {ActivityIndicator, Image, StyleSheet, Text, View} from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 export default function FichePersonnage() {
     const { id } = useLocalSearchParams();
@@ -19,51 +20,72 @@ export default function FichePersonnage() {
     if (characters == null) {
         return (
             <View style={styles.loading}>
-                <ActivityIndicator />
-            </View>);
+                <ActivityIndicator size="large" color="#9BD34B" />
+            </View>
+        );
     }
 
     return (
         <View style={styles.container}>
+
             <Stack.Screen options={{ title: characters.name }} />
 
-            <Image source={{ uri: characters.image}} style={styles.image} />
-            <Text style={styles.numero}>#{characters.id}</Text>
-            <Text style={styles.nom}>{characters.name}</Text>
-            <Text style={styles.species}>{characters.species}</Text>
+            <View style={styles.card}>
+                <Image source={{ uri: characters.image }} style={styles.image} resizeMode="cover"/>
+                <Text style={styles.nom}>{characters.name}</Text>
+                <Text style={styles.species}>{characters.species}</Text>
+            </View>
+
         </View>
     );
 }
 
 const styles = StyleSheet.create({
+
     container: {
         flex: 1,
+        backgroundColor: "#0B1C1A",
+        justifyContent: "center",
         alignItems: "center",
-        padding: 24,
-        backgroundColor: "#fff",
+        padding: 20,
     },
+
     loading: {
         flex: 1,
+        backgroundColor: "#0B1C1A",
         justifyContent: "center",
         alignItems: "center",
     },
+
+    card: {
+        width: "100%",
+        maxWidth: 450,
+        backgroundColor: "#1b302d",
+        borderRadius: 35,
+        padding: 30,
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: 550,
+    },
+
     image: {
-        width: 200,
-        height: 200,
-        marginBottom: 16,
+        width: 300,
+        height: 300,
+        marginTop: 5,
+        marginBottom: 10,
     },
-    numero: {
-        color: "#999",
-        fontSize: 16,
-        marginBottom: 4,
-    },
+
     nom: {
         fontSize: 32,
         fontWeight: "bold",
-        marginBottom: 8,
+        color: "#97ce4c",
+        textAlign: "center",
+        marginBottom: 5,
     },
+
     species: {
-        fontSize: 16,
-        color: "#666",
+        fontSize: 25,
+        color: "#CCCCCC",
     },
+
 });
