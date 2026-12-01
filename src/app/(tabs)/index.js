@@ -6,7 +6,6 @@ import SubTitle from "../../components/SubTitle";
 
 const API = "https://rickandmortyapi.com/api/character";
 
-// MODIF : la liste des choix de tri (key = identifiant, label = texte du bouton)
 const OPTIONS_TRI = [
     { key: "id-asc", label: "N° ↑" },
     { key: "id-desc", label: "N° ↓" },
@@ -18,7 +17,6 @@ export default function Collection() {
     const [characters, setCharacters] = useState(null);
     const [obtenu, setObtenu] = useState([]);
     const [justeObtenu, setJusteObtenu] = useState(false);
-    // MODIF : on retient le tri choisi (par défaut : numéro croissant)
     const [tri, setTri] = useState("id-asc");
 
     async function charger() {
@@ -42,7 +40,6 @@ export default function Collection() {
         charger();
     }, []);
 
-    // MODIF : === null comme dans le cours (à la place de == null)
     if (characters === null) {
         return (
             <View style={styles.loading}>
@@ -58,28 +55,17 @@ export default function Collection() {
             setObtenu([...obtenu, id]);
         }
     }
-
-    // MODIF : "visibles" est renommé "filtres" (c'est la liste avant le tri)
     const filtres = justeObtenu
         ? characters.filter((p) => obtenu.includes(p.id))
         : characters;
 
-    // MODIF : on fait une copie de la liste avec [...filtres]
-    // car sort() modifie le tableau d'origine
-    const visibles = [...filtres];
 
-    // MODIF : on trie la copie selon le choix de l'utilisateur
-    // sort() compare les personnages deux par deux (a et b) :
-    // si la fonction renvoie un nombre négatif, a passe avant b
-    // si elle renvoie un nombre positif, b passe avant a
-    // si elle renvoie 0, l'ordre ne change pas
+    const visibles = [...filtres];
     if (tri === "id-desc") {
-        // numéros décroissants : on inverse a et b
         visibles.sort((a, b) => {
             return b.id - a.id;
         });
     } else if (tri === "nom-asc") {
-        // A → Z : toLowerCase() pour ne pas être gêné par les majuscules
         visibles.sort((a, b) => {
             if (a.name.toLowerCase() < b.name.toLowerCase()) {
                 return -1;
@@ -90,7 +76,6 @@ export default function Collection() {
             return 0;
         });
     } else if (tri === "nom-desc") {
-        // Z → A : on inverse les -1 et 1
         visibles.sort((a, b) => {
             if (a.name.toLowerCase() < b.name.toLowerCase()) {
                 return 1;
@@ -101,7 +86,6 @@ export default function Collection() {
             return 0;
         });
     }
-    // "id-asc" : rien à faire, l'API donne déjà les personnages dans l'ordre des numéros
 
     return (
         <FlatList
@@ -128,7 +112,6 @@ export default function Collection() {
                         {OPTIONS_TRI.map((option) => (
                             <Pressable
                                 key={option.key}
-                                // le bouton choisi prend la couleur "puceActive"
                                 style={[
                                     styles.puce,
                                     tri === option.key && styles.puceActive,
