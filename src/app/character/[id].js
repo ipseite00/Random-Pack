@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 
     container: {
         flex: 1,
-        backgroundColor: "#512DA8",
+        backgroundColor: "#1c2e33",
         justifyContent: "center",
         alignItems: "center",
         padding: 20,
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
 
     loading: {
         flex: 1,
-        backgroundColor: "#512DA8",
+        backgroundColor: "#1c2e33",
         justifyContent: "center",
         alignItems: "center",
     },
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     card: {
         width: "100%",
         maxWidth: 450,
-        backgroundColor: "#512DA8",
+        backgroundColor: "#1c2e33",
         borderRadius: 35,
         padding: 30,
         alignItems: "center",

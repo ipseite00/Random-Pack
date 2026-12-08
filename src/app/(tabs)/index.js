@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
-import { FlatList, StyleSheet, Text, View, ActivityIndicator, Pressable } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import Card from "../../components/Card";
-import Title from "../../components/Title";
 import SubTitle from "../../components/SubTitle";
+import Title from "../../components/Title";
 
 const API = "https://rickandmortyapi.com/api/character";
 
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     },
     bouton: {
         alignSelf: "flex-start",
-        backgroundColor: "#3B5BDB",
+        backgroundColor: "#00D9C0",
         paddingVertical: 8,
         paddingHorizontal: 16,
         borderRadius: 20,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
         borderRadius: 20,
     },
     puceActive: {
-        backgroundColor: "#3B5BDB",
+        backgroundColor: "#00D9C0",
     },
     puceTexte: {
         color: "white",

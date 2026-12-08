@@ -1,7 +1,7 @@
 
-import { View, Text, FlatList, Image, StyleSheet, ScrollView, Pressable, LayoutAnimation } from "react-native";
-import { useState } from "react";
 import { useRouter } from "expo-router";
+import { useState } from "react";
+import { FlatList, Image, LayoutAnimation, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 const BOOSTERS_S1 = [
   { id: "1", nom: "Pack1", image: require("../../../assets/images/UI/BoosterS1_1.png") },
@@ -74,7 +74,7 @@ export default function Boosters() {
               onPress={() => ouvrirBooster(item, "Saison 1")}
             >
               <Image source={item.image} style={styles.image} />
-              <Text>{item.nom}</Text>
+              <Text style={styles.nomPack}>{item.nom}</Text>
             </Pressable>
           )}
         />
@@ -106,7 +106,7 @@ export default function Boosters() {
               onPress={() => ouvrirBooster(item, "Saison 2")}
             >
               <Image source={item.image} style={styles.image} />
-              <Text>{item.nom}</Text>
+              <Text style={styles.nomPack}>{item.nom}</Text>
             </Pressable>
           )}
         />
@@ -119,12 +119,14 @@ export default function Boosters() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#0d1b1e",
   },
 
   titre: {
     fontSize: 24,
     fontWeight: "bold",
     marginBottom: 15,
+    color: "#ffffff",
   },
 
   liste: {
@@ -133,6 +135,14 @@ const styles = StyleSheet.create({
 
   booster: {
     alignItems: "center",
+    backgroundColor: "#1c2e33",
+    borderRadius: 12,
+    padding: 8,
+  },
+
+  nomPack: {
+    color: "#ffffff",
+    fontWeight: "bold",
   },
 
   image: {
@@ -144,10 +154,11 @@ const styles = StyleSheet.create({
   contenu: {
     padding: 20,
     paddingBottom: 40,
+    backgroundColor: "#0d1b1e",
   },
 
   entete: {
-    backgroundColor: "#e5e5e5",
+    backgroundColor: "#1c2e33",
     padding: 15,
     borderRadius: 12,
     marginBottom: 10,
