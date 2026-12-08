@@ -180,6 +180,7 @@ const styles = StyleSheet.create({
 
     liste: {
         padding: 12,
+        paddingTop: 65,
         backgroundColor: "#0d1b1e",
     },
 

@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
   contenu: {
     padding: 20,
     paddingBottom: 40,
+    paddingTop: 65,
     backgroundColor: "#0d1b1e",
   },
 
