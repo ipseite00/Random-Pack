@@ -1,7 +1,7 @@
 
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, TextInput, View, ScrollView } from "react-native";
 import FondCarte from "../../components/FondCarte";
 import SubTitle from "../../components/SubTitle";
 import TextBlanc from "../../components/TextBlanc";
@@ -37,7 +37,7 @@ export default function Profil() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.contenu}>
 
       <Title text="MON PROFIL"/>
       <SubTitle text="Voyageur dimensionnel de niveau 1"/>
@@ -87,19 +87,23 @@ export default function Profil() {
 
       <Text style={styles.footer}>WUBBA LUBBA DUB DUB !</Text>
 
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
 
   container: {
-    flex: 1,
-    alignItems: "center",
-    paddingTop: 60,
-    paddingHorizontal: 20,
-    backgroundColor: "#0d1b1e",
-  },
+  flex: 1,
+  backgroundColor: "#0d1b1e",
+},
+
+contenu: {
+  alignItems: "center",
+  paddingTop: 60,
+  paddingHorizontal: 20,
+  paddingBottom: 50,
+},
 
   cadreExterieur: {
     width: 190,
