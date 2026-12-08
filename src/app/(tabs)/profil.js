@@ -1,11 +1,11 @@
 
-import { useState } from "react";
-import { View, Text, Image, TextInput, Pressable, StyleSheet } from "react-native";
 import * as ImagePicker from "expo-image-picker";
-import Title from "../../components/Title";
-import SubTitle from "../../components/SubTitle";
+import { useState } from "react";
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import FondCarte from "../../components/FondCarte";
+import SubTitle from "../../components/SubTitle";
 import TextBlanc from "../../components/TextBlanc";
+import Title from "../../components/Title";
 
 // Définition des variables pour le nombre de cartes possédées et le nombre total de cartes (valeurs fictives en attendant les valeurs dynamiques)
 const CartesPossedes = 0;
@@ -106,10 +106,10 @@ const styles = StyleSheet.create({
     height: 190,
     borderRadius: 100,
     borderWidth: 7,
-    borderColor: "#97ce4c",
+    borderColor: "#00D9C0",
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#173c30",
+    backgroundColor: "#0d1b1e",
   },
 
   cadreInterieur: {
@@ -132,13 +132,13 @@ const styles = StyleSheet.create({
   },
 
   modifierPhoto: {
-    color: "#97ce4c",
+    color: "#00D9C0",
     textAlign: "center",
     marginTop: 10,
   },
 
   label: {
-    color: "#97ce4c",
+    color: "#00D9C0",
     marginTop: 25,
     fontSize: 12,
     fontWeight: "bold",
@@ -151,14 +151,14 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#ffffff",
     borderBottomWidth: 2,
-    borderBottomColor: "#97ce4c",
+    borderBottomColor: "#00D9C0",
     minWidth: 180,
     textAlign: "center",
     padding: 5,
   },
 
   titreCarte: {
-    color: "#97ce4c",
+    color: "#00D9C0",
     fontSize: 17,
     fontWeight: "bold",
   },
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   barreProgression: {
     width: "0%",
     height: 10,
-    backgroundColor: "#97ce4c",
+    backgroundColor: "#031653",
   },
 
   carteCitation: {
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   },
 
   titreCitation: {
-    color: "#97ce4c",
+    color: "#088327",
     fontWeight: "bold",
     fontSize: 15,
     marginBottom: 12,

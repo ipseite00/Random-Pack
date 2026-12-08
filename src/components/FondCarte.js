@@ -10,7 +10,7 @@ export default function FondCarte({width = "100%", children }) {
 
 const styles = StyleSheet.create({
     FondCarte: {
-        backgroundColor: "#512DA8",
+        backgroundColor: "#1c2e33",
         borderRadius: 15,
         padding: 20,
         marginTop: 30,

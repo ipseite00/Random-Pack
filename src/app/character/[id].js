@@ -1,7 +1,7 @@
 
-import {ActivityIndicator, Image, StyleSheet, Text, View} from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
+import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 
 export default function FichePersonnage() {
     const { id } = useLocalSearchParams();
@@ -20,7 +20,7 @@ export default function FichePersonnage() {
     if (characters == null) {
         return (
             <View style={styles.loading}>
-                <ActivityIndicator size="large" color="#9BD34B" />
+                <ActivityIndicator size="large" color="#00D9C0" />
             </View>
         );
     }
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 
     container: {
         flex: 1,
-        backgroundColor: "#0B1C1A",
+        backgroundColor: "#512DA8",
         justifyContent: "center",
         alignItems: "center",
         padding: 20,
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
 
     loading: {
         flex: 1,
-        backgroundColor: "#0B1C1A",
+        backgroundColor: "#512DA8",
         justifyContent: "center",
         alignItems: "center",
     },
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     card: {
         width: "100%",
         maxWidth: 450,
-        backgroundColor: "#1b302d",
+        backgroundColor: "#512DA8",
         borderRadius: 35,
         padding: 30,
         alignItems: "center",
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     nom: {
         fontSize: 32,
         fontWeight: "bold",
-        color: "#97ce4c",
+        color: "#00D9C0",
         textAlign: "center",
         marginBottom: 5,
     },

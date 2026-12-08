@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     carte: {
         flex: 1, // les 2 cartes d'une ligne se partagent la largeur
         alignItems: "center",
-        backgroundColor: "#1f0f46",
+        backgroundColor: "#512DA8",
         borderRadius: 16,
         padding: 12,
         marginBottom: 12,
