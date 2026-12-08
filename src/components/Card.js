@@ -1,6 +1,5 @@
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
-import TextBlanc from "./TextBlanc";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Card({ id, name, image, species, obtained, unObtained }) {
 
@@ -29,7 +28,7 @@ const styles = StyleSheet.create({
     carte: {
         flex: 1, // les 2 cartes d'une ligne se partagent la largeur
         alignItems: "center",
-        backgroundColor: "#1b302d",
+        backgroundColor: "#1f0f46",
         borderRadius: 16,
         padding: 12,
         marginBottom: 12,
@@ -46,7 +45,7 @@ const styles = StyleSheet.create({
     },
     nom: {
         fontSize: 17,
-        color: "#97ce4c",
+        color: "#00D9C0",
         fontWeight: "bold",
     },
     espece: {
@@ -59,7 +58,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#FFF9DB",
     },
     bouton: {
-        backgroundColor: "#97ce4c",
+        backgroundColor: "#00D9C0",
         paddingVertical: 6,
         paddingHorizontal: 14,
         borderRadius: 14,
