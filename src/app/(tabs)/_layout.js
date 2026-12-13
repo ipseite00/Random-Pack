@@ -25,13 +25,6 @@ export default function Onglet() {
         name="profil"
         options={{ title: "Profil" }}
       />
-      <Tabs.Screen
-        name="ouverture"
-        options={{
-          title: "Ouverture",
-          href: null,
-        }}
-      />
     </Tabs>
   );
 }

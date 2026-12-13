@@ -4,6 +4,16 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "
 import Card from "../../components/Card";
 import SubTitle from "../../components/SubTitle";
 import Title from "../../components/Title";
+import { useCollection } from "../../functions/collectionFunction";
+
+const RARETES = {
+    C: "#8b999b",
+    UC: "#5ec96c",
+    R: "#4b9cf5",
+    SR: "#b46cff",
+    UR: "#ff9d30",
+    L: "#ffe45c",
+};
 
 const API = "https://rickandmortyapi.com/api/character";
 
@@ -16,7 +26,7 @@ const OPTIONS_TRI = [
 
 export default function Collection() {
     const [characters, setCharacters] = useState(null);
-    const [obtenu, setObtenu] = useState([]);
+    const { cartesObtenues } = useCollection();
     const [justeObtenu, setJusteObtenu] = useState(false);
     const [tri, setTri] = useState("id-asc");
     const [erreur, setErreur] = useState(false);
@@ -85,16 +95,8 @@ export default function Collection() {
         );
     }
 
-    function obtenir(id) {
-        if (obtenu.includes(id)) {
-            setObtenu(obtenu.filter((n) => n !== id));
-        } else {
-            setObtenu([...obtenu, id]);
-        }
-    }
-
     const filtres = justeObtenu
-        ? characters.filter((p) => obtenu.includes(p.id))
+        ? characters.filter((p) => cartesObtenues[p.id])
         : characters;
 
     const visibles = [...filtres];
@@ -125,7 +127,7 @@ export default function Collection() {
             ListHeaderComponent={
                 <View style={styles.entete}>
                     <Title text="COLLECTION"/>
-                    <SubTitle text={`${characters.length} personnages !`} />
+                    <SubTitle text={`${Object.keys(cartesObtenues).length} / ${characters.length} cartes obtenues`} />
 
                     <Pressable
                         style={styles.bouton}
@@ -161,8 +163,8 @@ export default function Collection() {
                     name={item.name}
                     species={item.species}
                     image={item.image}
-                    obtained={obtenu.includes(item.id)}
-                    unObtained={() => obtenir(item.id)}
+                    obtained={Boolean(cartesObtenues[item.id])}
+                    rarityColor={RARETES[cartesObtenues[item.id]]}
                 />
             )}
         />

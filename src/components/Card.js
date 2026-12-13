@@ -1,24 +1,22 @@
 import { router } from "expo-router";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function Card({ id, name, image, species, obtained, unObtained }) {
+export default function Card({ id, name, image, species, obtained, rarityColor }) {
 
     return (
         <Pressable
-            style={[styles.carte, obtained && styles.carteObtenue]}
+            style={[styles.carte, { borderColor: obtained ? rarityColor : "#4b5557" }]}
             onPress={() => router.push(`/character/${id}`)}
         >
         <View style={styles.carte}>
-            <Image source={{ uri: image}} style={styles.image} />
-            <Text style={styles.numero}>#{id}</Text>
-            <Text style={styles.nom}>{name}</Text>
-            <Text style={styles.espece}>{species}</Text>
+            <View style={styles.imageConteneur}>
+                <Image source={{ uri: image}} style={[styles.image, !obtained && styles.imageGrisee]} />
+                {!obtained && <View pointerEvents="none" style={styles.filtreGris} />}
+            </View>
+            <Text style={[styles.numero, !obtained && styles.texteGrise]}>#{id}</Text>
+            <Text style={[styles.nom, !obtained && styles.texteGrise]}>{name}</Text>
+            <Text style={[styles.espece, !obtained && styles.texteGrise]}>{species}</Text>
         </View>
-            <Pressable style={styles.bouton} onPress={unObtained}>
-                <Text style={styles.boutonTexte}>
-                    {obtained ? "Obtenu" : "Non Obtenu"}
-                </Text>
-            </Pressable>
         </Pressable>
     );
 }
@@ -39,6 +37,22 @@ const styles = StyleSheet.create({
         width: 100,
         height: 100,
     },
+    imageConteneur: {
+        width: 100,
+        height: 100,
+        marginBottom: 8,
+    },
+    imageGrisee: {
+        opacity: 0.45,
+    },
+    filtreGris: {
+        ...StyleSheet.absoluteFillObject,
+        backgroundColor: "rgba(120, 120, 120, 0.3)",
+        borderRadius: 8,
+    },
+    texteGrise: {
+        color: "#858b8c",
+    },
     numero: {
         color: "#cccccc",
         fontSize: 13,
@@ -52,20 +66,5 @@ const styles = StyleSheet.create({
         fontSize: 13,
         color: "#cccccc",
         marginBottom: 8,
-    },
-    carteObtenue: {
-        borderColor: "#00D9C0",
-        backgroundColor: "#1c2e33",
-    },
-    bouton: {
-        backgroundColor: "#00D9C0",
-        paddingVertical: 6,
-        paddingHorizontal: 14,
-        borderRadius: 14,
-    },
-    boutonTexte: {
-        color: "white",
-        fontWeight: "bold",
-        fontSize: 13,
     },
 });

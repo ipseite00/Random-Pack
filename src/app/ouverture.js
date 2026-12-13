@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { View, Text, Image, Pressable, ScrollView, ActivityIndicator, Animated, StyleSheet } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { RandomCharacter, RandomRarity } from "../functions/openingFunction";
+import { useCollection } from "../functions/collectionFunction";
 
 // Images des boosters
 const BOOSTERS = {
@@ -29,6 +30,7 @@ const RARETES = {
 };
 
 export default function Ouverture() {
+  const { ajouterCarte } = useCollection();
   const router = useRouter();
   const { nom, saison } = useLocalSearchParams(); //sert a savoir quel booster est ouvert et quelle saison
                                                   //pour ensuite afficher la bonne image et tirer les bonnes cartes
@@ -70,6 +72,7 @@ export default function Ouverture() {
         const rarete = RandomRarity();
 
         nouvellesCartes.push({ personnage: personnage, rarete: rarete });
+        ajouterCarte(personnage.id, rarete);
       }
 
       // Chargement des images avant de montrer les cartes
