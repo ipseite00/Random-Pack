@@ -1,15 +1,13 @@
-
 import * as ImagePicker from "expo-image-picker";
-import { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, TextInput, View, ScrollView } from "react-native";
+import { useEffect, useState } from "react";
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import FondCarte from "../../components/FondCarte";
 import SubTitle from "../../components/SubTitle";
 import TextBlanc from "../../components/TextBlanc";
 import Title from "../../components/Title";
+import { useCollection } from "../../functions/collectionFunction";
 
-// Définition des variables pour le nombre de cartes possédées et le nombre total de cartes (valeurs fictives en attendant les valeurs dynamiques)
-const CartesPossedes = 0;
-const CartesTotal = 826;
+const API = "https://rickandmortyapi.com/api/character";
 
 const citations = [
   "« Wubba Lubba Dub Dub ! » — Rick Sanchez",
@@ -24,6 +22,26 @@ export default function Profil() {
 
   const [photo, setPhoto] = useState(null);
   const [nom, setNom] = useState("Goofy gamer");
+  const { cartesObtenues } = useCollection();
+  const [cartesTotal, setCartesTotal] = useState(826);
+
+  async function chargerTotal() {
+    try {
+      const reponse = await fetch(API);
+      const data = await reponse.json();
+      setCartesTotal(data.info.count);
+    } catch (error) {
+      console.log("Erreur API :", error);
+    }
+  }
+
+  useEffect(() => {
+    chargerTotal();
+  }, []);
+
+  const cartesPossedes = Object.keys(cartesObtenues).length;
+  const pourcentage = (cartesPossedes / cartesTotal) * 100;
+
   async function choisirPhoto() {
     const resultat = await ImagePicker.launchImageLibraryAsync({
       allowsEditing: true,
@@ -70,14 +88,14 @@ export default function Profil() {
         <Text style={styles.titreCarte}>🃏 MA COLLECTION</Text>
 
         <Text style={styles.nombre}>
-          {CartesPossedes} / {CartesTotal}
+          {cartesPossedes} / {cartesTotal}
         </Text>
 
         <View style={styles.barreFond}>
-          <View style={styles.barreProgression} />
+          <View style={[styles.barreProgression, { width: `${pourcentage}%` }]} />
         </View>
 
-        <TextBlanc text={`Il te manque ${CartesTotal - CartesPossedes} cartes !`} />
+        <TextBlanc text={`Il te manque ${cartesTotal - cartesPossedes} cartes !`} />
       </FondCarte>
 
       <View style={styles.carteCitation}>
@@ -184,7 +202,6 @@ contenu: {
   },
 
   barreProgression: {
-    width: "0%",
     height: 10,
     backgroundColor: "#031653",
   },
